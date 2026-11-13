@@ -35,7 +35,7 @@ struct EventsListToolbar: ToolbarContent {
                 .help("Filter")
                 #endif
                 .sheet(isPresented: $showFilter) {
-                    EventsFilterView()
+                    EventsFilterView(isAssociationOnly: selectedCategory == .past)
                         .preferredColorScheme(colorScheme)
                 }
             }
