@@ -25,10 +25,6 @@ struct EventsList: View {
             .sorted { $0.date < $1.date }
     }
 
-    private var savedEventIds: Set<Int> {
-        Set(savedEvents.map(\.id))
-    }
-
     private var showLoadingRows: Bool {
         selectedCategory == .upcoming && isLoadingUpcomingEvents
     }
@@ -43,6 +39,7 @@ struct EventsList: View {
     @State private var showCalendarEventEditView = false
 
     var body: some View {
+        let savedEventIds = Set(savedEvents.map(\.id))
         List(selection: $selectedEventId) {
             Section {
                 EventsCategorySelection(selectedCategory: $selectedCategory)
@@ -61,7 +58,7 @@ struct EventsList: View {
             } else {
                 ForEach(sortedEventGroups, id: \.date) { group in
                     Section {
-                        eventRows(for: group.events)
+                        eventRows(for: group.events, savedEventIds: savedEventIds)
                     } header: {
                         EventsSectionHeader(date: group.date)
                     }
@@ -99,7 +96,7 @@ struct EventsList: View {
         .listRowInsets(.init())
     }
 
-    private func eventRows(for events: [Event]) -> some View {
+    private func eventRows(for events: [Event], savedEventIds: Set<Int>) -> some View {
         ForEach(events) { event in
             let isSaved = savedEventIds.contains(event.id)
             let isSelected = event.id == selectedEventId
@@ -114,20 +111,19 @@ struct EventsList: View {
             .contentShape(.rect)
             .onTapGesture { selectedEventId = event.id }
             .contextMenu {
-                saveOrUnsaveButton(for: event)
+                saveOrUnsaveButton(for: event, isSaved: isSaved)
                 #if os(iOS)
                     addToCalendarButton(for: event)
                 #endif
             }
             .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                saveOrUnsaveButton(for: event)
+                saveOrUnsaveButton(for: event, isSaved: isSaved)
                     .tint(isSaved ? .accent : .blue)
             }
         }
     }
 
-    private func saveOrUnsaveButton(for event: Event) -> some View {
-        let isSaved = savedEventIds.contains(event.id)
+    private func saveOrUnsaveButton(for event: Event, isSaved: Bool) -> some View {
         let action = isSaved ? onRemoveFromBookmarks : onSaveAsBookmark
         let title: LocalizedStringKey = isSaved ? "Remove Bookmark" : "Save as Bookmark"
         let image = isSaved ? "bookmark.slash" : "bookmark"
