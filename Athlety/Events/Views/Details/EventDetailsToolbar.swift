@@ -19,14 +19,21 @@ struct EventDetailsToolbar: ToolbarContent {
         #endif
         ToolbarItem {
             Button(action: onToggleBookmark) {
-                Image(systemName: "bookmark")
+                Label(bookmarkTitle, systemImage: "bookmark")
                     .symbolVariant(isSavedAsBookmark ? .fill : .none)
                     .foregroundStyle(isSavedAsBookmark ? .accent : .primary)
             }
+            #if os(macOS)
+            .help(bookmarkTitle)
+            #endif
         }
         if horizontalSizeClass != .compact {
             ToolbarSpacer(.fixed)
             SettingsToolbarButton()
         }
+    }
+
+    private var bookmarkTitle: LocalizedStringKey {
+        isSavedAsBookmark ? "Remove Bookmark" : "Save as Bookmark"
     }
 }

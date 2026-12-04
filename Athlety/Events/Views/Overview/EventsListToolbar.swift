@@ -31,6 +31,9 @@ struct EventsListToolbar: ToolbarContent {
                 Toggle(isOn: Binding { hasActiveFilter } set: { _ in showFilter = true }) {
                     Label("Filter", systemImage: "line.3.horizontal.decrease")
                 }
+                #if os(macOS)
+                .help("Filter")
+                #endif
                 .sheet(isPresented: $showFilter) {
                     EventsFilterView()
                         .preferredColorScheme(colorScheme)

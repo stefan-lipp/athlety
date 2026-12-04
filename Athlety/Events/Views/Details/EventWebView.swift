@@ -21,6 +21,9 @@ struct EventWebView: View {
                 #endif
                 ToolbarItem {
                     ShareLink(item: url, subject: Text(name))
+                    #if os(macOS)
+                        .help("Share")
+                    #endif
                 }
             }
     }

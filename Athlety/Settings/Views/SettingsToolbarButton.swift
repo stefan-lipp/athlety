@@ -19,6 +19,9 @@ struct SettingsToolbarButton: ToolbarContent {
             } label: {
                 Label("Settings", systemImage: "gearshape")
             }
+            #if os(macOS)
+            .help("Settings")
+            #endif
             .sheet(isPresented: $showSettings) {
                 SettingsView()
                     .preferredColorScheme(colorScheme)
