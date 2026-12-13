@@ -237,7 +237,8 @@ header nav {
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .features {
+    .features,
+    .faq {
       animation: reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 20%;
@@ -278,6 +279,95 @@ header nav {
 
 .download a:hover {
   text-decoration: underline;
+}
+
+/* Common questions */
+
+.faq {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 5.25rem 1.5rem;
+}
+
+.faq h2 {
+  flex: 1;
+  max-width: 22.5rem;
+  font-size: 1.1875rem;
+  line-height: 1.4;
+}
+
+.faq-list {
+  flex: 1;
+  min-width: 0;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--color-border);
+  interpolate-size: allow-keywords;
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.125rem;
+  padding: 1.125rem 0;
+  cursor: pointer;
+  list-style: none;
+  transition: opacity 0.2s;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary:hover {
+  opacity: 0.7;
+}
+
+.faq summary svg {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 0.25s ease;
+}
+
+.faq details[open] summary svg {
+  rotate: 180deg;
+}
+
+.faq details::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 0.35s ease, content-visibility 0.35s allow-discrete;
+}
+
+.faq details[open]::details-content {
+  height: auto;
+}
+
+.faq details p {
+  padding: 1.5rem 0 3.75rem;
+  color: var(--color-text-secondary);
+}
+
+.faq details a {
+  color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq summary svg,
+  .faq details::details-content {
+    transition: none;
+  }
 }
 
 /* Pre-footer */
@@ -475,8 +565,19 @@ footer nav a {
 
 @media (max-width: 991px) {
   .features,
+  .faq,
   .pre-footer {
     padding-block: 4.5rem;
+  }
+
+  .faq {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3rem;
+  }
+
+  .faq h2 {
+    max-width: none;
   }
 
   .feature-grid {
