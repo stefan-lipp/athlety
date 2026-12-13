@@ -14,16 +14,15 @@
   <link rel="alternate" hreflang="x-default" href="https://athlety.app/">
   <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="preload" href="../Switzer-Variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../style.css">
   <script src="../language-picker.js" defer></script>
 </head>
 <body>
   <header>
     <nav>
-      <a href="./" class="logo"><img src="../app-icon.webp" alt="" width="28" height="28"> Athlety</a>
-      <a href="#features">Features</a>
-      <a href="#download">Download</a>
-      <a href="#support">Support</a>
+      <a href="./" class="logo"><img src="../app-icon.webp" alt="" width="28" height="28">Athlety</a>
+      <a href="https://apps.apple.com/app/id6761119486" class="nav-button">Download</a>
     </nav>
   </header>
 
@@ -31,7 +30,7 @@
     <section class="hero">
       <div class="hero-content">
         <h1>Your competition planner<br>for track and field.</h1>
-        <p class="subtitle">Find competitions in your region, save your favorites, and keep track of the whole season — all in one app.</p>
+        <p class="subtitle">Find competitions in your region, save your favorites, and keep track of the whole season. All in one app.</p>
         <a href="https://apps.apple.com/app/id6761119486" class="app-store-badge">
           <picture>
             <source srcset="../app-store-badge-white.svg" media="(prefers-color-scheme: dark)">
@@ -65,7 +64,7 @@
         <div class="feature-card">
           <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
           <h3>Bookmark</h3>
-          <p>Save competitions you're interested in as bookmarks — synced across all your devices via iCloud.</p>
+          <p>Save competitions you're interested in as bookmarks and sync them across all your devices via iCloud.</p>
         </div>
         <div class="feature-card">
           <svg class="feature-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
@@ -75,34 +74,36 @@
       </div>
     </section>
 
-    <section id="download" class="download">
-      <h2>Download</h2>
-      <p>Athlety is available for free on the App Store.</p>
-      <a href="https://apps.apple.com/app/id6761119486">Download on the App Store</a>
-    </section>
-
-    <section id="support" class="download">
-      <h2>Support</h2>
-      <p>Questions, feedback, or issues? Send an email to <a href="mailto:hello@athlety.app">hello@athlety.app</a>.</p>
+    <section id="download" class="pre-footer">
+      <div class="cta-box">
+        <div>
+          <h2>Athlety</h2>
+          <p>Your competition planner for track and field</p>
+        </div>
+        <a href="https://apps.apple.com/app/id6761119486" class="cta-button">Download for free</a>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>&copy; 2026 Stefan Lipp</p>
-    <nav>
-      <a href="privacy.html">Privacy</a>
-      <a href="imprint.html">Legal Notice</a>
-    </nav>
-    <details class="lang-picker">
-      <summary>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12H22M12 2C14.5013 4.73835 15.9228 8.29203 16 12C15.9228 15.708 14.5013 19.2616 12 22C9.49872 19.2616 8.07725 15.708 8 12C8.07725 8.29203 9.49872 4.73835 12 2Z"/></svg>
-        <span class="visually-hidden">Language: </span>English
-      </summary>
-      <ul>
-        <li><a href="/" data-lang="de" hreflang="de" lang="de">Deutsch</a></li>
-        <li><a href="/en/" data-lang="en" hreflang="en" lang="en" aria-current="true">English</a></li>
-      </ul>
-    </details>
+    <div class="footer-content">
+      <p>&copy; 2026 Stefan Lipp</p>
+      <nav>
+        <a href="mailto:hello@athlety.app" id="support">Support</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="imprint.html">Legal Notice</a>
+      </nav>
+      <details class="lang-picker">
+        <summary>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12H22M12 2C14.5013 4.73835 15.9228 8.29203 16 12C15.9228 15.708 14.5013 19.2616 12 22C9.49872 19.2616 8.07725 15.708 8 12C8.07725 8.29203 9.49872 4.73835 12 2Z"/></svg>
+          <span class="visually-hidden">Language: </span>English
+        </summary>
+        <ul>
+          <li><a href="/" data-lang="de" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="/en/" data-lang="en" hreflang="en" lang="en" aria-current="true">English</a></li>
+        </ul>
+      </details>
+    </div>
   </footer>
 </body>
 </html>

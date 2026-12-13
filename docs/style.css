@@ -1,3 +1,10 @@
+@font-face {
+  font-family: Switzer;
+  src: url("Switzer-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {
@@ -8,13 +15,13 @@
 
 :root {
   --color-primary: #E96250;
-  --color-bg: #ffffff;
+  --color-bg: #f6f6f3;
   --color-text: #1d1d1f;
   --color-text-secondary: #6e6e73;
-  --color-surface: #f5f5f7;
+  --color-surface: #edede8;
   --color-card: #ffffff;
-  --color-border: #e0e0e0;
-  --color-header: rgba(255, 255, 255, 0.85);
+  --color-border: #0000001f;
+  --color-header: rgba(237, 237, 232, 0.78);
   --color-phone-border: #d1d1d6;
   --max-width: 1080px;
   color-scheme: light dark;
@@ -22,69 +29,83 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg: #000000;
+    --color-bg: #191919;
     --color-text: #f5f5f7;
     --color-text-secondary: #98989d;
-    --color-surface: #1c1c1e;
-    --color-card: #2c2c2e;
-    --color-border: #38383a;
-    --color-header: rgba(0, 0, 0, 0.75);
+    --color-surface: #292929;
+    --color-card: #000000;
+    --color-border: #ffffff26;
+    --color-header: rgba(41, 41, 41, 0.72);
     --color-phone-border: #48484a;
   }
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: Switzer, Arial, sans-serif;
   color: var(--color-text);
   background: var(--color-bg);
-  line-height: 1.6;
+  line-height: 1.5;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-/* Nav */
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+/* Header */
 
 header {
   position: sticky;
   top: 0;
-  background: var(--color-header);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--color-border);
   z-index: 100;
+  padding: 0.75rem 1.5rem 0;
 }
 
-nav {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 1rem 1.5rem;
+header nav {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  justify-content: space-between;
+  max-width: 44.5rem;
+  height: 3.75rem;
+  margin: 0 auto;
+  padding: 0 0.75rem 0 1.5rem;
+  border-radius: 999px;
+  background: var(--color-header);
+  backdrop-filter: blur(20px) saturate(1.25);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
 }
 
 .logo {
-  font-weight: 700;
-  font-size: 1.25rem;
-  margin-right: auto;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-}
-
-nav a {
-  color: var(--color-text-secondary);
+  color: var(--color-text);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   text-decoration: none;
-  font-size: 0.95rem;
 }
 
-nav a:hover {
-  color: var(--color-text);
+.nav-button {
+  display: inline-flex;
+  align-items: center;
+  height: 2.25rem;
+  padding: 0 1.125rem;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: opacity 0.2s;
 }
 
-nav a.logo {
-  color: var(--color-text);
+.nav-button:hover {
+  opacity: 0.85;
 }
 
 /* Hero */
@@ -104,8 +125,8 @@ nav a.logo {
 
 .hero h1 {
   font-size: 2.5rem;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   margin-bottom: 1rem;
 }
 
@@ -157,7 +178,6 @@ nav a.logo {
 /* Features */
 
 .features {
-  background: var(--color-surface);
   padding: 5rem 1.5rem;
 }
 
@@ -168,7 +188,7 @@ nav a.logo {
 }
 
 .feature-grid {
-  max-width: var(--max-width);
+  max-width: calc(var(--max-width) - 3rem);
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -234,6 +254,53 @@ nav a.logo {
   text-decoration: underline;
 }
 
+/* Pre-footer */
+
+.pre-footer {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem 5rem;
+}
+
+.cta-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 15rem;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: linear-gradient(to bottom right, #a83226, #c4412f 50%, #e96250);
+  color: #ffffff;
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.cta-box h2 {
+  font-size: inherit;
+}
+
+.cta-box p {
+  opacity: 0.75;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-end;
+  height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #191919;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.cta-button:hover {
+  opacity: 0.85;
+}
+
 /* Legal pages */
 
 .legal {
@@ -284,20 +351,31 @@ main {
 
 footer {
   border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
   max-width: var(--max-width);
   margin: 0 auto;
-  width: 100%;
-  padding: 2rem 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.9rem;
-  color: var(--color-text-secondary);
+  padding: 2.5rem 1.5rem;
 }
 
 footer nav {
-  padding: 0;
-  gap: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+footer nav a {
+  color: var(--color-text);
+  text-decoration: none;
 }
 
 .lang-picker {
@@ -311,9 +389,10 @@ footer nav {
   padding: 0.5rem 1rem;
   border-radius: 999px;
   background: var(--color-surface);
+  color: var(--color-text);
   cursor: pointer;
   list-style: none;
-  transition: color 0.2s;
+  transition: background-color 0.2s;
 }
 
 .lang-picker summary::-webkit-details-marker {
@@ -322,7 +401,7 @@ footer nav {
 
 .lang-picker summary:hover,
 .lang-picker[open] summary {
-  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-text) 14%, var(--color-bg));
 }
 
 .lang-picker svg {
@@ -333,15 +412,14 @@ footer nav {
 .lang-picker ul {
   position: absolute;
   bottom: calc(100% + 0.5rem);
-  right: 0;
+  left: 0;
   z-index: 1;
   min-width: 100%;
   padding: 0.5rem;
   border: 1px solid var(--color-border);
   border-radius: 12px;
-  background: var(--color-card);
+  background: var(--color-surface);
   list-style: none;
-  text-align: left;
 }
 
 .lang-picker a {
@@ -385,19 +463,20 @@ footer nav {
     margin-right: auto;
   }
 
-  header nav {
-    flex-wrap: wrap;
-    gap: 0.5rem 0.75rem;
-    padding: 0.75rem 1rem;
+  .cta-button {
+    align-self: flex-start;
   }
 
-  header nav a:not(.logo) {
-    font-size: 0.9rem;
+  header {
+    padding: 0.75rem 1rem 0;
   }
 
-  footer {
+  .legal h2 {
+    font-size: 1.6rem;
+  }
+
+  .footer-content {
     flex-direction: column;
-    gap: 1rem;
-    text-align: center;
+    align-items: flex-start;
   }
 }
