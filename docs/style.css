@@ -87,23 +87,6 @@ nav a.logo {
   color: var(--color-text);
 }
 
-.lang-switch {
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  padding: 0.15rem 0.6rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.lang-switch:hover {
-  border-color: var(--color-text-secondary);
-}
-
-.logo + .lang-switch {
-  margin-left: auto;
-}
-
 /* Hero */
 
 .hero {
@@ -317,6 +300,73 @@ footer nav {
   gap: 1rem;
 }
 
+.lang-picker {
+  position: relative;
+}
+
+.lang-picker summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--color-surface);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.2s;
+}
+
+.lang-picker summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang-picker summary:hover,
+.lang-picker[open] summary {
+  color: var(--color-text);
+}
+
+.lang-picker svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.lang-picker ul {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 1;
+  min-width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-card);
+  list-style: none;
+  text-align: left;
+}
+
+.lang-picker a {
+  display: block;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.lang-picker a:hover,
+.lang-picker a:focus-visible,
+.lang-picker a[aria-current] {
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Responsive */
 
 @media (max-width: 768px) {
@@ -335,28 +385,14 @@ footer nav {
     margin-right: auto;
   }
 
-  /* Two-row header: logo and language pill on top, section links below */
   header nav {
     flex-wrap: wrap;
-    column-gap: 1.25rem;
-    row-gap: 0;
+    gap: 0.5rem 0.75rem;
     padding: 0.75rem 1rem;
   }
 
-  header nav::before {
-    content: "";
-    flex-basis: 100%;
-    order: 1;
-  }
-
-  header nav a:not(.logo):not(.lang-switch) {
-    order: 2;
-    padding-top: 0.5rem;
+  header nav a:not(.logo) {
     font-size: 0.9rem;
-  }
-
-  header .lang-switch {
-    margin-left: auto;
   }
 
   footer {

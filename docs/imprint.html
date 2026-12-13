@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <script>
-  (function(){var K='athlety-lang',l=document.documentElement.lang,p=location.pathname,f=p.replace(/^\/en\//,'/').replace(/^\//,'').replace(/^index\.html$/,'');function u(x){return(x==='en'?'/en/':'/')+f;}var s=null;try{s=localStorage.getItem(K);}catch(e){}var w=s||((navigator.language||'').toLowerCase().indexOf('de')===0?'de':'en');if(w!==l){location.replace(u(w));return;}document.addEventListener('DOMContentLoaded',function(){var b=document.querySelector('[data-lang-switch]');if(b)b.addEventListener('click',function(){try{localStorage.setItem(K,l==='de'?'en':'de');}catch(e){}});});})();
+  (function(){var K='athlety-lang',l=document.documentElement.lang,p=location.pathname,f=p.replace(/^\/en\//,'/').replace(/^\//,'').replace(/^index\.html$/,'');function u(x){return(x==='en'?'/en/':'/')+f;}var s=null;try{s=localStorage.getItem(K);}catch(e){}var w=s||((navigator.language||'').toLowerCase().indexOf('de')===0?'de':'en');if(w!==l){location.replace(u(w));}})();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Impressum - Athlety</title>
@@ -13,12 +13,12 @@
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="style.css">
+  <script src="language-picker.js" defer></script>
 </head>
 <body>
   <header>
     <nav>
       <a href="./" class="logo"><img src="app-icon.webp" alt="" width="28" height="28"> Athlety</a>
-      <a href="/en/imprint.html" class="lang-switch" data-lang-switch hreflang="en">DE</a>
     </nav>
   </header>
   <main>
@@ -45,6 +45,16 @@
       <a href="privacy.html">Datenschutz</a>
       <a href="imprint.html">Impressum</a>
     </nav>
+    <details class="lang-picker">
+      <summary>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12H22M12 2C14.5013 4.73835 15.9228 8.29203 16 12C15.9228 15.708 14.5013 19.2616 12 22C9.49872 19.2616 8.07725 15.708 8 12C8.07725 8.29203 9.49872 4.73835 12 2Z"/></svg>
+        <span class="visually-hidden">Sprache: </span>Deutsch
+      </summary>
+      <ul>
+        <li><a href="/imprint.html" data-lang="de" hreflang="de" lang="de" aria-current="true">Deutsch</a></li>
+        <li><a href="/en/imprint.html" data-lang="en" hreflang="en" lang="en">English</a></li>
+      </ul>
+    </details>
   </footer>
 </body>
 </html>
