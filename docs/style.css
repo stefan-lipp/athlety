@@ -306,7 +306,6 @@ header nav {
 
 .faq details {
   border-bottom: 1px solid var(--color-border);
-  interpolate-size: allow-keywords;
 }
 
 .faq summary {
@@ -345,13 +344,21 @@ header nav {
 }
 
 .faq details::details-content {
-  height: 0;
-  overflow: clip;
-  transition: height 0.35s ease, content-visibility 0.35s allow-discrete;
+  display: grid;
+  grid-template-rows: 0fr;
+  content-visibility: visible;
+  visibility: hidden;
+  transition: grid-template-rows 0.35s ease, visibility 0.35s;
 }
 
 .faq details[open]::details-content {
-  height: auto;
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.faq-answer {
+  min-height: 0;
+  overflow: hidden;
 }
 
 .faq details p {
